@@ -1,0 +1,26 @@
+===================================================
+  PANDUAN BUILD APK DACE (LYZ-DACE-0.2) DI GITHUB
+  (TANPA PERLU ANDROID STUDIO DI HP)
+===================================================
+
+1. Ekstrak file dace_android_apk.zip.
+2. Buat repository baru di GitHub (misal: dace-android).
+3. Upload seluruh isi folder (termasuk folder .github/workflows/build-apk.yml)
+   ke repository tersebut lewat Termux (git push) atau PC.
+4. Di GitHub, buka tab "Actions".
+   Workflow "Build Dace APK" akan otomatis berjalan (sekitar 2–4 menit).
+5. Setelah centang hijau, klik workflow tersebut -> scroll ke bagian
+   "Artifacts" -> download "Dace-LYZ-0.2-APK".
+6. Ekstrak file hasil download, lalu instal "app-debug.apk" di HP Android kamu.
+
+Fitur di dalam APK:
+- Saat pertama dibuka, mengecek apakah Termux:API (com.termux.api) sudah terpasang.
+  Jika belum, muncul tombol download Termux:API (F-Droid) + tombol Cek Ulang.
+- Jika Termux:API sudah ada, muncul tombol "Pasang Dace ke HP" yang meminta izin
+  file/media, mikrofon (perintah suara), kamera (senter), dan notifikasi, plus
+  tombol untuk mengunduh/mengatur suara TTS Bahasa Indonesia di HP.
+- Jawaban suara cowo bernuansa Jarvis (TextToSpeech dengan pitch rendah 0.84).
+- Perintah cepat instan: "dace buka wa", "buka youtube", "buka chrome",
+  "buka pengaturan", "nyalakan senter", "matikan senter", "cek baterai".
+- Pertanyaan lainnya otomatis diteruskan ke Ollama (http://127.0.0.1:11434/v1)
+  atau Base URL + API Key pilihanmu lewat tombol "Atur".
